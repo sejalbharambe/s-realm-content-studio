@@ -47,6 +47,15 @@ youtube-debug.log
 *.tmp
 *.temp
 *.bak
+/assets/
+/music/
+/narrations/
+/renders/
+/uploads/
+/storage/
+/tmp/
+/temp/
+/tts/
 backend/assets/
 backend/music/
 backend/narrations/
