@@ -1,0 +1,93 @@
+spring:
+  config:
+    import: optional:file:backend/.env[.properties],optional:file:.env[.properties],optional:file:backend/.env.local[.properties],optional:file:.env.local[.properties]
+  application:
+    name: content-studio-backend
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:}
+    username: ${SPRING_DATASOURCE_USERNAME:}
+    password: ${SPRING_DATASOURCE_PASSWORD:}
+    driver-class-name: ${SPRING_DATASOURCE_DRIVER_CLASS_NAME:org.postgresql.Driver}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  servlet:
+    multipart:
+      max-file-size: ${SPRING_SERVLET_MULTIPART_MAX_FILE_SIZE:500MB}
+      max-request-size: ${SPRING_SERVLET_MULTIPART_MAX_REQUEST_SIZE:500MB}
+
+server:
+  port: ${SERVER_PORT:8080}
+
+app:
+  asset-storage:
+    directory: ${ASSET_STORAGE_DIR:${java.io.tmpdir}/s-realm-content-studio/assets}
+  music-storage:
+    directory: ${MUSIC_STORAGE_DIR:${java.io.tmpdir}/s-realm-content-studio/music}
+  narration-storage:
+    directory: ${NARRATION_STORAGE_DIR:${java.io.tmpdir}/s-realm-content-studio/narrations}
+  tts:
+    provider: ${APP_TTS_PROVIDER:LOCAL}
+    default-voice-id: ${APP_TTS_DEFAULT_VOICE_ID:kevin16}
+    working-directory: ${APP_TTS_WORKING_DIR:${java.io.tmpdir}/s-realm-content-studio/tts}
+  elevenlabs:
+    api-key: ${ELEVENLABS_API_KEY:}
+    model-id: ${ELEVENLABS_MODEL_ID:eleven_multilingual_v2}
+    preview-text: ${ELEVENLABS_PREVIEW_TEXT:Welcome to S-Realm Visuals. This is a preview of my storytelling voice.}
+    preview-output-format: ${ELEVENLABS_PREVIEW_OUTPUT_FORMAT:mp3_44100_128}
+    narration-output-format: ${ELEVENLABS_NARRATION_OUTPUT_FORMAT:mp3_44100_128}
+    voices:
+      - id: O4NKp88bb2JkAnrCbwQt
+        display-name: Lauren
+        gender: female
+        language: en-US
+      - id: UzD2XhoJj8J4ncQXotqw
+        display-name: Quite Authority
+        gender:
+        language: en-US
+      - id: KRzS7KO2TLlh1BRPgHnB
+        display-name: Dave
+        gender: male
+        language: en-US
+      - id: xbiBdmKZawukYRB1IuEc
+        display-name: Katie
+        gender: female
+        language: en-US
+      - id: mC104ON19u9NruNfYC3j
+        display-name: Devan
+        gender: male
+        language: en-US
+  piper:
+    executable: ${PIPER_EXECUTABLE:}
+    voice-directory: ${PIPER_VOICE_DIR:}
+    timeout: ${PIPER_TIMEOUT:60s}
+  video-render:
+    ffmpeg-executable: ${APP_FFMPEG_EXECUTABLE:ffmpeg}
+    working-directory: ${VIDEO_RENDER_WORKING_DIR:${java.io.tmpdir}/s-realm-content-studio/renders/work}
+    output-directory: ${VIDEO_RENDER_OUTPUT_DIR:${java.io.tmpdir}/s-realm-content-studio/renders/output}
+    music-fade-in-seconds: ${MUSIC_FADE_IN_SECONDS:1.0}
+    music-fade-out-seconds: ${MUSIC_FADE_OUT_SECONDS:1.5}
+  subtitle-style:
+    font-directory: ${SUBTITLE_FONT_DIR:}
+    fallback-font: ${SUBTITLE_FALLBACK_FONT:Arial}
+    fonts: ${SUBTITLE_FONT_CATALOG:Arial,Verdana,Georgia,Times New Roman,Trebuchet MS,Segoe UI,Courier New}
+  batch-render:
+    concurrency: ${BATCH_RENDER_CONCURRENCY:1}
+  youtube:
+    client-id: ${YOUTUBE_CLIENT_ID:}
+    client-secret: ${YOUTUBE_CLIENT_SECRET:}
+    redirect-uri: ${YOUTUBE_REDIRECT_URI:http://localhost:8080/api/youtube/oauth/callback}
+    frontend-settings-uri: ${YOUTUBE_FRONTEND_SETTINGS_URI:http://localhost:9000/settings}
+    token-encryption-key: ${YOUTUBE_TOKEN_ENCRYPTION_KEY:}
+    default-timezone: ${YOUTUBE_DEFAULT_TIMEZONE:Asia/Kolkata}
+    publishing-enabled: ${YOUTUBE_PUBLISHING_ENABLED:false}
+    upload-concurrency: ${YOUTUBE_UPLOAD_CONCURRENCY:1}
+    # Phase 1 never uploads. Future uploads from unaudited API projects may be
+    # restricted by YouTube to private viewing until the project passes audit.
+  cors:
+    allowed-origins: ${APP_CORS_ALLOWED_ORIGINS:http://localhost:9000,http://127.0.0.1:9000,http://localhost:3000}
